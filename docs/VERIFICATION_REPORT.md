@@ -1,4 +1,4 @@
-# Prism — Verification Report
+# Prism — New Verification Report
 
 > **How these numbers were produced.** They come from the gateway engine (`ChatGateway` and
 > every component behind it, exactly as in `backend/src/main`) running against the two
