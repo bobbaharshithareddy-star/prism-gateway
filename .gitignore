@@ -1,0 +1,16 @@
+# Java / Maven
+backend/target/
+*.class
+# Local H2 database
+backend/prism-data/
+prism-data/
+# Node
+frontend/node_modules/
+frontend/dist/
+# IDE
+.idea/
+*.iml
+.vscode/
+# OS / env
+.DS_Store
+.env

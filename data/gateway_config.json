@@ -1,0 +1,20 @@
+{
+  "_comment": "Prism gateway configuration (derived from gateway_config.sample.json; provider names, model names and alias names are unchanged). base_url / api_key can be overridden per provider with PRISM_PROVIDER_<NAME>_BASE_URL and PRISM_PROVIDER_<NAME>_API_KEY.",
+  "providers": [
+    { "name": "alpha", "base_url": "http://localhost:9001/v1", "api_key": "mock-key-alpha", "models": ["alpha-small", "alpha-large"] },
+    { "name": "beta",  "base_url": "http://localhost:9002/v1", "api_key": "mock-key-beta",  "models": ["beta-small", "beta-large"] }
+  ],
+  "model_aliases": {
+    "fast":  { "primary": "alpha-small", "fallbacks": ["beta-small"] },
+    "smart": { "primary": "alpha-large", "fallbacks": ["beta-large"] },
+    "auto":  { "route_by_difficulty": { "simple": "fast", "complex": "smart" } }
+  },
+  "retry": { "max_attempts": 3, "initial_backoff_ms": 200, "backoff_multiplier": 2 },
+  "upstream_timeout_ms": 2000,
+  "degradation": {
+    "error_rate_threshold": 0.5,
+    "window_seconds": 60,
+    "min_samples": 5,
+    "p95_latency_ms": 5000
+  }
+}

@@ -1,0 +1,42 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: prism-gateway
+  threads:
+    virtual:
+      enabled: true          # one cheap virtual thread per request/stream
+  datasource:
+    # Local default: H2 file database in PostgreSQL mode (survives restarts, no install needed).
+    # Docker sets PRISM_DB_URL to PostgreSQL.
+    url: ${PRISM_DB_URL:jdbc:h2:file:./prism-data/prism;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;AUTO_SERVER=TRUE}
+    username: ${PRISM_DB_USER:sa}
+    password: ${PRISM_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${PRISM_DB_POOL_SIZE:20}
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      write-dates-as-timestamps: false
+    generator:
+      write-bigdecimal-as-plain: true
+  h2:
+    console:
+      enabled: false
+
+prism:
+  data-dir: ${PRISM_DATA_DIR:../data}
+  admin-token: ${PRISM_ADMIN_TOKEN:prism-admin-demo}
+  # Overrides upstream_timeout_ms from gateway_config.json when set.
+  upstream-timeout-ms: ${PRISM_UPSTREAM_TIMEOUT_MS:0}   # 0 = use gateway_config.json
+  stream-idle-timeout-ms: ${PRISM_STREAM_IDLE_TIMEOUT_MS:15000}
+  cache-ttl-hours: ${PRISM_CACHE_TTL_HOURS:24}
+  cache-max-entries-per-key: ${PRISM_CACHE_MAX_ENTRIES:500}
+  cache-replay-delay-ms: ${PRISM_CACHE_REPLAY_DELAY_MS:10}
+  cors-origins: ${PRISM_CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+
+logging:
+  level:
+    com.prism: INFO
